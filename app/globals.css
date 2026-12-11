@@ -2457,20 +2457,23 @@ a {
   }
 
   .content-navigation {
+    display: flex;
     width: 100%;
     max-width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px;
-    margin-top: 12px;
-    padding: 5px;
-    overflow: visible;
-    border-radius: 20px;
-    font-size: 12px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 0;
+    margin-top: 8px;
+    padding: 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-radius: 999px;
+    font-size: 10.5px;
   }
 
   .content-navigation a {
-    padding: 8px 11px;
+    padding: 7px 3px;
+    white-space: nowrap;
   }
 
   .website-section {
