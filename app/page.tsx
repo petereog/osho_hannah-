@@ -4,6 +4,14 @@ const socialPlatforms = ["Instagram", "LinkedIn", "WhatsApp", "Facebook"] as con
 
 type SocialPlatform = (typeof socialPlatforms)[number];
 
+const socialProfileUrls: Record<SocialPlatform, string> = {
+  Instagram: "https://www.instagram.com/promisehannah7?dmpr=MWVvZXZ6OHhrd3R2YQ==",
+  LinkedIn:
+    "https://www.linkedin.com/in/ilerioluwa-osho?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+  WhatsApp: "https://wa.me/2347015785927",
+  Facebook: "https://www.facebook.com/promiseosho.francis.1",
+};
+
 const experiences = [
   {
     role: "Virtual Assistant to the CEO",
@@ -94,11 +102,18 @@ function SocialIcon({ platform }: { platform: SocialPlatform }) {
 
 function SocialProfiles() {
   return (
-    <ul className="social-profiles" aria-label="Social profiles">
+    <ul className="profile-links" aria-label="Social profiles">
       {socialPlatforms.map((platform) => (
-        <li className="social-profile" key={platform} title={`${platform} link can be added later`}>
-          <SocialIcon platform={platform} />
-          <span>{platform}</span>
+        <li key={platform}>
+          <a
+            className="profile-link"
+            href={socialProfileUrls[platform]}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <SocialIcon platform={platform} />
+            <span>{platform}</span>
+          </a>
         </li>
       ))}
     </ul>
@@ -204,203 +219,183 @@ export default function Home() {
         </aside>
       </section>
 
-      <div className="portfolio-content">
-        <section className="intro-section content-section" id="about">
-        <div className="section-label">
-          <span>01</span>
-          <span>About me</span>
-        </div>
-        <div className="intro-copy">
-          <h2>Organized, attentive, and people-focused.</h2>
-          <p>
-            A Food Science and Technology graduate with hands-on experience supporting
-            customers, business administration, social media promotion, and laboratory
-            analysis. I bring clear communication, careful record handling, and practical
-            digital skills to each role.
-          </p>
-        </div>
-        <div className="education-note">
-          <span className="education-note-icon" aria-hidden="true">✳</span>
-          <span>
-            <strong>B.Sc. Food Science and Technology</strong>
-            <small>Federal University of Technology, Akure · 2026</small>
-          </span>
-        </div>
+      <div className="portfolio-content website-content">
+        <nav className="content-navigation" aria-label="Portfolio sections">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <section className="website-section about-section" id="about">
+          <div className="section-heading">
+            <span className="section-kicker">01 / Introduction</span>
+            <h2>About</h2>
+          </div>
+          <div className="about-grid">
+            <article className="about-main-card">
+              <p className="about-lead">
+                Reliable support, thoughtful communication, and a genuine focus on
+                helping people and businesses stay organized.
+              </p>
+              <p className="about-detail">
+                My background in Food Science and Technology has shaped a careful,
+                process-driven approach to customer service and administrative work.
+              </p>
+            </article>
+            <article className="about-status-card">
+              <span className="status-dot" aria-hidden="true" />
+              <p>Based in</p>
+              <h3>Akure, Nigeria</h3>
+              <span className="availability">Available for remote opportunities</span>
+            </article>
+            <article className="about-principles-card">
+              <span>How I work</span>
+              <p>Clear · Organized · Responsive</p>
+            </article>
+          </div>
         </section>
 
-      <section className="services-section content-section" id="services">
-        <div className="section-heading">
-          <div className="section-label">
-            <span>02</span>
-            <span>What I can help with</span>
+        <section className="website-section services-section" id="services">
+          <div className="section-heading">
+            <span className="section-kicker">02 / What I Do</span>
+            <h2>Services</h2>
+            <p className="section-intro">
+              Practical support built around clear communication and consistent results.
+            </p>
           </div>
-          <h2>Support that keeps the details moving.</h2>
-        </div>
-        <div className="service-grid">
-          <article className="service-card">
-            <span className="service-number">01</span>
-            <h3>Virtual assistance</h3>
-            <p>
-              Calendar and appointment management, correspondence, bookings, travel
-              arrangements, research, and organized business records.
-            </p>
-            <span className="service-arrow" aria-hidden="true">↗</span>
-          </article>
-          <article className="service-card service-card-accent">
-            <span className="service-number">02</span>
-            <h3>Customer service & sales</h3>
-            <p>
-              Helpful responses to customer enquiries, product guidance, sales support,
-              and positive customer relationships.
-            </p>
-            <span className="service-arrow" aria-hidden="true">↗</span>
-          </article>
-          <article className="service-card">
-            <span className="service-number">03</span>
-            <h3>Social media support</h3>
-            <p>
-              Canva promotional materials, product captions, content planning, and
-              scheduling support for business pages.
-            </p>
-            <span className="service-arrow" aria-hidden="true">↗</span>
-          </article>
-        </div>
+          <div className="service-list">
+            <article className="service-card">
+              <span className="service-number">01</span>
+              <h3>Virtual Assistance</h3>
+              <p>Calendar management, appointments, correspondence, bookings, research and business records.</p>
+              <a href="#contact" aria-label="Discuss virtual assistance">Let&apos;s work together <span aria-hidden="true">↗</span></a>
+            </article>
+            <article className="service-card">
+              <span className="service-number">02</span>
+              <h3>Customer Service</h3>
+              <p>Customer enquiries, product guidance, sales support and customer relations.</p>
+              <a href="#contact" aria-label="Discuss customer service">Let&apos;s work together <span aria-hidden="true">↗</span></a>
+            </article>
+            <article className="service-card">
+              <span className="service-number">03</span>
+              <h3>Social Media Support</h3>
+              <p>Canva flyers, product captions, content planning and post scheduling.</p>
+              <a href="#contact" aria-label="Discuss social media support">Let&apos;s work together <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
         </section>
 
-      <section className="experience-section content-section" id="experience">
-        <div className="experience-heading">
-          <div className="section-label">
-            <span>03</span>
-            <span>Experience</span>
+        <section className="website-section experience-section" id="experience">
+          <div className="section-heading">
+            <span className="section-kicker">03 / Experience</span>
+            <h2>Selected Work</h2>
           </div>
-          <h2>Where I’ve contributed.</h2>
-          <p>
-            A mix of administrative, customer-facing, creative, and laboratory experience.
-          </p>
-        </div>
-        <div className="experience-list">
-          {experiences.map((experience, index) => (
-            <article className="experience-item" key={`${experience.organization}-${experience.role}`}>
-              <span className="experience-index">{String(index + 1).padStart(2, "0")}</span>
-              <div className="experience-main">
-                <div className="experience-title-row">
+          <div className="work-list">
+            {experiences.map((experience) => (
+              <article
+                className="work-item"
+                key={`${experience.organization}-${experience.role}`}
+              >
+                <span className="work-index" aria-hidden="true">
+                  {String(experiences.indexOf(experience) + 1).padStart(2, "0")}
+                </span>
+                <div className="work-item-heading">
                   <div>
                     <h3>{experience.role}</h3>
-                    <p className="experience-organization">{experience.organization}</p>
+                    <p>{experience.organization}</p>
                   </div>
-                  <span className="experience-date">{experience.date}</span>
+                  <span>{experience.date}</span>
                 </div>
-                {experience.location && (
-                  <p className="experience-location">{experience.location}</p>
-                )}
+                {experience.location && <p className="work-location">{experience.location}</p>}
                 <ul>
                   {experience.details.map((detail) => (
                     <li key={detail}>{detail}</li>
                   ))}
                 </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="website-section skills-section" id="skills">
+          <div className="section-heading">
+            <span className="section-kicker">04 / Capabilities</span>
+            <h2>Skills</h2>
+          </div>
+          <div className="skills-grid">
+            <article className="skills-card skills-core">
+              <h3>Core skills</h3>
+              <div className="skill-tags" aria-label="Core skills">
+                <span>Customer Service</span>
+                <span>Communication</span>
+                <span>Problem-solving</span>
+                <span>Organization</span>
+                <span>Time Management</span>
+                <span>Data Entry</span>
               </div>
             </article>
-          ))}
-        </div>
+            <article className="skills-card skills-tools">
+              <h3>Digital tools</h3>
+              <div className="tool-grid">
+                <span>Canva</span>
+                <span>Google Workspace</span>
+                <span>Microsoft Office</span>
+                <span>Meta Business Suite</span>
+              </div>
+            </article>
+          </div>
         </section>
 
-      <section className="skills-section content-section" id="skills">
-        <div className="section-heading">
-          <div className="section-label">
-            <span>04</span>
-            <span>Skills & tools</span>
+        <section className="website-section education-section" id="education">
+          <div className="section-heading">
+            <span className="section-kicker">05 / Learning</span>
+            <h2>Education</h2>
           </div>
-          <h2>Practical skills, thoughtfully applied.</h2>
-        </div>
-        <div className="skills-layout">
-          <div>
-            <h3>Core skills</h3>
-            <ul className="skill-tags">
-              <li>Customer service & relations</li>
-              <li>Communication</li>
-              <li>Problem-solving</li>
-              <li>Organization & time management</li>
-              <li>Record keeping & data entry</li>
-              <li>Social media management</li>
-              <li>Email management</li>
-              <li>Scheduling & calendar management</li>
-            </ul>
+          <div className="education-list">
+            <article className="education-card">
+              <span>2026</span>
+              <h3>Bachelor’s Degree in Food Science and Technology</h3>
+              <p>Federal University of Technology, Akure</p>
+            </article>
+            <article className="education-card">
+              <span>Training</span>
+              <h3>Virtual Assistance Training</h3>
+              <p>Eltechra</p>
+            </article>
+            <article className="education-card">
+              <span>Secondary</span>
+              <h3>St. Louis Girls Grammar School</h3>
+              <p>Akure</p>
+            </article>
+            <article className="education-card">
+              <span>Primary</span>
+              <h3>Bolafoluwa Primary School</h3>
+            </article>
           </div>
-          <div className="tools-panel">
-            <h3>Digital tools</h3>
-            <p>Tools I’ve used to support everyday business and communication tasks.</p>
-            <ul className="tool-list">
-              <li>Canva</li>
-              <li>Google Workspace</li>
-              <li>Microsoft Word & Excel</li>
-              <li>Email platforms</li>
-              <li>Social media platforms</li>
-              <li>Meta Business Suite</li>
-            </ul>
-          </div>
-        </div>
         </section>
 
-      <section className="education-section content-section">
-        <div className="section-label">
-          <span>05</span>
-          <span>Education & certification</span>
-        </div>
-        <div className="education-grid">
-          <article>
-            <span className="education-year">2026</span>
-            <h3>Bachelor’s Degree</h3>
-            <p>Food Science and Technology</p>
-            <small>Federal University of Technology, Akure</small>
-          </article>
-          <article>
-            <span className="education-year">Training</span>
-            <h3>Virtual Assistance</h3>
-            <p>Virtual Assistance Training</p>
-            <small>Eltechra</small>
-          </article>
-          <article>
-            <span className="education-year">Secondary</span>
-            <h3>St. Louis Girls Grammar School</h3>
-            <p>Akure</p>
-          </article>
-          <article>
-            <span className="education-year">Primary</span>
-            <h3>Bolafoluwa Primary School</h3>
-          </article>
-        </div>
-        </section>
-
-      <section className="contact-section" id="contact">
-        <div className="contact-copy">
-          <div className="section-label section-label-light">
-            <span>06</span>
-            <span>Get in touch</span>
+        <section className="website-section website-contact" id="contact">
+          <div className="section-heading">
+            <span className="section-kicker">06 / Contact</span>
+            <h2>Let&apos;s Connect</h2>
           </div>
-          <h2>Let’s make work feel a little easier.</h2>
-          <p>
-            For customer service, administrative support, or social media enquiries,
-            please get in touch.
-          </p>
-        </div>
-        <div className="contact-details">
-          <a href="mailto:ilerioluwaosho@gmail.com">
-            <span className="contact-icon" aria-hidden="true">✉</span>
-            ilerioluwaosho@gmail.com
-          </a>
-          <a href="tel:+2347015785927">
-            <span className="contact-icon" aria-hidden="true">↗</span>
-            +234 701 578 5927
-          </a>
-          <SocialProfiles />
-          <p className="social-note">Social profile links can be added when available.</p>
-        </div>
+          <div className="contact-card">
+            <p className="contact-lead">Have a role or project in mind?</p>
+            <h3>I&apos;m ready to help.</h3>
+            <a className="contact-email" href="mailto:ilerioluwaosho@gmail.com">
+              ilerioluwaosho@gmail.com <span aria-hidden="true">↗</span>
+            </a>
+            <a className="contact-phone" href="tel:+2347015785927">+234 701 578 5927</a>
+            <SocialProfiles />
+          </div>
         </section>
 
-      <footer className="site-footer">
-        <a className="footer-wordmark" href="#home">Osho Illerioluwa Hannah</a>
-        <span>Akure, Ondo State, Nigeria</span>
-        <a href="#home" className="back-to-top">Back to top ↑</a>
+        <footer className="website-footer">
+          <span>Osho Illerioluwa Hannah · Akure, Ondo State, Nigeria</span>
+          <a href="#home">Back to top</a>
         </footer>
       </div>
     </main>
