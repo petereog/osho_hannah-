@@ -2127,6 +2127,7 @@ a {
 }
 
 .service-card h3 {
+  max-width: none;
   margin: 54px 0 0;
   font-size: 20px;
   line-height: 1.2;
@@ -2134,6 +2135,7 @@ a {
 }
 
 .service-card p {
+  max-width: none;
   margin-top: 8px;
   color: #64737a;
   font-size: 13px;
@@ -2455,12 +2457,15 @@ a {
   }
 
   .content-navigation {
-    width: calc(100vw - 40px);
+    width: 100%;
     max-width: 100%;
-    justify-content: flex-start;
-    gap: 2px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
     margin-top: 12px;
     padding: 5px;
+    overflow: visible;
+    border-radius: 20px;
     font-size: 12px;
   }
 
